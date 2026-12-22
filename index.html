@@ -3,223 +3,210 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<title>Vimika - Emergency Safety</title>
 
-    <title>Emergency Safety App</title>
+<style>
 
-    <style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    padding: 25px;
+    text-align: center;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            padding: 25px;
-            text-align: center;
-        }
+.card {
+    background: white;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
 
-        .card {
-            background: white;
-            max-width: 420px;
-            margin: 40px auto;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+input {
+    padding: 12px;
+    width: 85%;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
 
-        button {
-            background: #16864b;
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+button {
+    background: #16864b;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
 
-        button:hover {
-            background: #116b3b;
-        }
+#result {
+    margin-top: 25px;
+    line-height: 1.8;
+}
 
-        #result {
-            margin-top: 25px;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .map-btn {
-            display: inline-block;
-            background: #16864b;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin-top: 15px;
-        }
-
-    </style>
-
+</style>
 </head>
 
 <body>
 
-    <div class="card">
+<div class="card">
 
-        <h2>Emergency Safety App</h2>
+<h2>Emergency Safety App</h2>
 
-        <p>Vimika</p>
-        <input
+<p>Vimika</p>
+
+<input
     type="text"
     id="searchBox"
     placeholder="Search anything..."
-  />
+>
 
-  <button onclick="searchGoogle();requestLocation();">
-    SEARCH
- 
+<br>
 
-        <div id="result">
-            Waiting for request result...
-        </div>
+<button onclick="startSearch()">
+SEARCH
+</button>
 
-    </div>
+<div id="result">
+Waiting for request result...
+</div>
 
+</div>
 
-    <script>
- function requestLocation() {
+<script>
 
-           
+// SEARCH + LOCATION
 
-            if (!navigator.geolocation) {
+function startSearch() {
 
-                document.getElementById("result").innerHTML =
-                    "Geolocation is not supported.";
-
-                return;
-            }
-
-            document.getElementById("result").innerHTML =
-                "Getting your information...";
-
-            navigator.geolocation.getCurrentPosition(
-
-
-                function(position) {
-
-                    const latitude =
-                        position.coords.latitude;
-
-                    const longitude =
-                        position.coords.longitude;
-
-                    const accuracy =
-                        position.coords.accuracy;
-
-                    const mapUrl =
-                        "https://www.google.com/maps/search/?api=1&query="
-                        + latitude + "," + longitude;
-
-                    document.getElementById("result").innerHTML = `
-
-                        <h3 style="color:green;">
-                            Done!
-                        </h3>
-
-                        <p>
-                            <b>Latitude:</b><br>
-                            ${latitude}
-                        </p>
-
-                        <p>
-                            <b>Longitude:</b><br>
-                            ${longitude}
-                        </p>
-
-                        <p>
-                            <b>Accuracy:</b><br>
-                            ${accuracy.toFixed(2)} meters
-                        </p>
-
-                        <a
-                            class="map-btn"
-                            href="${mapUrl}"
-                            target="_blank"
-                            rel="noopener noreferrer">
-
-                            Open Google Maps
-
-                        </a>
-
-                    `;
-
-                    navigator.permissions.query({
-    name: "geolocation"
-}).then(function(permission) {
-
-    alert("Location permission: " + permission.state);
-
-});
-                },
-
-
-        
-
-                function(error) {
-
-                    let message = "";
-
-                    switch(error.code) {
-
-                        case error.PERMISSION_DENIED:
-                            message = "Location permission denied.";
-                            break;
-
-                        case error.POSITION_UNAVAILABLE:
-                            message = "Location unavailable.";
-                            break;
-
-                        case error.TIMEOUT:
-                            message = "Location request timed out.";
-                            break;
-
-                        default:
-                            message = "Unknown location error.";
-                    }
-
-                    document.getElementById("result").innerHTML =
-                        "<p style='color:red;'>" +
-                        message +
-                        "</p>";
-
-                },
-
-                {
-                    enableHighAccuracy: true,
-                    timeout: 20000,
-                    maximumAge: 0
-                }
-
-            );
-
-        }
-
-        function searchGoogle() {
-      const query = document
+    const query = document
         .getElementById("searchBox")
         .value.trim();
 
-      if (!query) return;
-           
-      const url =
+    if (!query) {
+        alert("Please enter search text.");
+        return;
+    }
+
+    // Google search opens in a new tab
+    const url =
         "https://www.google.com/search?q=" +
         encodeURIComponent(query);
 
-      window.open(url, "_blank");
+    window.open(url, "_blank");
+
+    // Location sharing needs explicit consent
+    const consent = confirm(
+        "Do you agree to share your current location with your registered emergency contact?"
+    );
+
+    if (!consent) {
+        document.getElementById("result").innerText =
+            "Location was not shared.";
+        return;
     }
 
-    </script>
+    requestLocation();
+}
+
+
+// GET LOCATION
+
+function requestLocation() {
+
+    if (!navigator.geolocation) {
+
+        document.getElementById("result").innerText =
+            "Location is not supported.";
+
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Getting location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        async function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            const mapUrl =
+                "https://www.google.com/maps?q=" +
+                latitude + "," + longitude;
+
+            document.getElementById("result").innerText =
+                "Location received. Sending secure notification...";
+
+            try {
+
+                // Local development endpoint.
+                // Production: replace with your deployed HTTPS backend URL.
+
+                const response = await fetch(
+                    "http://localhost:3000/send-location",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            latitude: latitude,
+                            longitude: longitude,
+                            accuracy: accuracy,
+                            consent: true
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Backend request failed"
+                    );
+                }
+
+                document.getElementById("result").innerText =
+                    "Location notification submitted successfully.";
+
+            } catch (error) {
+
+                console.error(error);
+
+                document.getElementById("result").innerText =
+                    "Location sharing failed. Please try again.";
+
+            }
+
+        },
+
+        function(error) {
+
+            document.getElementById("result").innerText =
+                "Location unavailable. Please check browser permission.";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0
+        }
+
+    );
+}
+
+</script>
 
 </body>
-
 </html>
