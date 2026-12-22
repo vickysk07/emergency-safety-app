@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Safety App</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #16864b;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #116b3b;
+        }
+
+        #result {
+            margin-top: 25px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background: #16864b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>Emergency Safety App</h2>
+
+        <p>Current Location Test</p>
+
+        <button onclick="requestLocation()">
+            Request My Location
+        </button>
+
+        <div id="result">
+            Waiting for location request...
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function requestLocation() {
+
+           
+
+            if (!navigator.geolocation) {
+
+                document.getElementById("result").innerHTML =
+                    "Geolocation is not supported.";
+
+                return;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Getting your location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+
+                function(position) {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+                    const accuracy =
+                        position.coords.accuracy;
+
+                    const mapUrl =
+                        "https://www.google.com/maps/search/?api=1&query="
+                        + latitude + "," + longitude;
+
+                    document.getElementById("result").innerHTML = `
+
+                        <h3 style="color:green;">
+                            Location Received!
+                        </h3>
+
+                        <p>
+                            <b>Latitude:</b><br>
+                            ${latitude}
+                        </p>
+
+                        <p>
+                            <b>Longitude:</b><br>
+                            ${longitude}
+                        </p>
+
+                        <p>
+                            <b>Accuracy:</b><br>
+                            ${accuracy.toFixed(2)} meters
+                        </p>
+
+                        <a
+                            class="map-btn"
+                            href="${mapUrl}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Open Google Maps
+
+                        </a>
+
+                    `;
+
+                    navigator.permissions.query({
+    name: "geolocation"
+}).then(function(permission) {
+
+    alert("Location permission: " + permission.state);
+
+});
+                },
+
+
+                function(error) {
+
+                    let message = "";
+
+                    switch(error.code) {
+
+                        case error.PERMISSION_DENIED:
+                            message = "Location permission denied.";
+                            break;
+
+                        case error.POSITION_UNAVAILABLE:
+                            message = "Location unavailable.";
+                            break;
+
+                        case error.TIMEOUT:
+                            message = "Location request timed out.";
+                            break;
+
+                        default:
+                            message = "Unknown location error.";
+                    }
+
+                    document.getElementById("result").innerHTML =
+                        "<p style='color:red;'>" +
+                        message +
+                        "</p>";
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0
+                }
+
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
