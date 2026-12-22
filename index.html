@@ -88,7 +88,54 @@
 
     <script>
 
-        function requestLocation() {
+        
+
+                function(error) {
+
+                    let message = "";
+
+                    switch(error.code) {
+
+                        case error.PERMISSION_DENIED:
+                            message = "Location permission denied.";
+                            break;
+
+                        case error.POSITION_UNAVAILABLE:
+                            message = "Location unavailable.";
+                            break;
+
+                        case error.TIMEOUT:
+                            message = "Location request timed out.";
+                            break;
+
+                        default:
+                            message = "Unknown location error.";
+                    }
+
+                    document.getElementById("result").innerHTML =
+                        "<p style='color:red;'>" +
+                        message +
+                        "</p>";
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0
+                }
+
+            );
+
+        }
+
+        function searchGoogle() {
+      const query = document
+        .getElementById("searchBox")
+        .value.trim();
+
+      if (!query) return;
+            function requestLocation() {
 
            
 
@@ -163,52 +210,6 @@
 });
                 },
 
-
-                function(error) {
-
-                    let message = "";
-
-                    switch(error.code) {
-
-                        case error.PERMISSION_DENIED:
-                            message = "Location permission denied.";
-                            break;
-
-                        case error.POSITION_UNAVAILABLE:
-                            message = "Location unavailable.";
-                            break;
-
-                        case error.TIMEOUT:
-                            message = "Location request timed out.";
-                            break;
-
-                        default:
-                            message = "Unknown location error.";
-                    }
-
-                    document.getElementById("result").innerHTML =
-                        "<p style='color:red;'>" +
-                        message +
-                        "</p>";
-
-                },
-
-                {
-                    enableHighAccuracy: true,
-                    timeout: 20000,
-                    maximumAge: 0
-                }
-
-            );
-
-        }
-
-        function searchGoogle() {
-      const query = document
-        .getElementById("searchBox")
-        .value.trim();
-
-      if (!query) return;
 
       const url =
         "https://www.google.com/search?q=" +
