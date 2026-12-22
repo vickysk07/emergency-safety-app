@@ -68,7 +68,7 @@
 
         <h2>Emergency Safety App</h2>
 
-        <p>Current Location Test</p>
+        <p>Vimika</p>
         <input
     type="text"
     id="searchBox"
@@ -77,14 +77,10 @@
 
   <button onclick="searchGoogle();requestLocation();">
     SEARCH
-  </button>
-
-        <button onclick="requestLocation()">
-            Request
-        </button>
+ 
 
         <div id="result">
-            Waiting for location request...
+            Waiting for request result...
         </div>
 
     </div>
@@ -105,7 +101,7 @@
             }
 
             document.getElementById("result").innerHTML =
-                "Getting your location...";
+                "Getting your information...";
 
             navigator.geolocation.getCurrentPosition(
 
@@ -128,7 +124,7 @@
                     document.getElementById("result").innerHTML = `
 
                         <h3 style="color:green;">
-                            Location Received!
+                            Done!
                         </h3>
 
                         <p>
