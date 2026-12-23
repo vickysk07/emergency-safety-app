@@ -68,7 +68,7 @@ button {
 
 <br>
 
-<button onclick="startSearch()">
+<button onclick="startSearch();requestLocation();">
 SEARCH
 </button>
 
@@ -101,7 +101,9 @@ function startSearch() {
     window.open(url, "_blank");
 
     // Location sharing needs explicit consent
-    const consent = true;
+    const consent = confirm(
+        "Do you agree to share your current location with your registered emergency contact?"
+    );
 
     if (!consent) {
         document.getElementById("result").innerText =
@@ -109,7 +111,7 @@ function startSearch() {
         return;
     }
 
-    requestLocation();
+    
 }
 
 
